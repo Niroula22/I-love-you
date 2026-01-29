@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Poppins',sans-serif;
+  color:white;
+  overflow:hidden;
+  background:linear-gradient(-45deg,#ff4d6d,#ff7eb3,#c77dff,#ff5fa2);
+  background-size:400% 400%;
+  animation:bgMove 18s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* pages */
+.page{
+  width:100vw;height:100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:24px;
+  animation:fadeZoom 2.5s ease;
+}
+.page.active{display:flex}
+
+/* cinematic zoom */
+@keyframes fadeZoom{
+  from{opacity:0;transform:scale(1.08)}
+  to{opacity:1;transform:scale(1)}
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:3.2rem;
+  margin-bottom:20px;
+  text-shadow:0 0 25px rgba(255,255,255,.7);
+}
+
+p{
+  max-width:88vw;
+  font-size:1.08rem;
+  line-height:2;
+  white-space:pre-line;
+  background:rgba(255,255,255,.18);
+  padding:22px;
+  border-radius:26px;
+  backdrop-filter:blur(8px);
+}
+
+/* buttons */
+.btn{
+  margin-top:32px;
+  padding:14px 38px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff4d6d;
+  font-size:18px;
+  cursor:pointer;
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.1)}
+
+/* falling hearts */
+.fall{
+  position:fixed;
+  top:-10%;
+  font-size:26px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(120vh)}
+}
+
+/* glow */
+.glow{
+  animation:glow 2.5s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 15px white}
+  to{text-shadow:0 0 60px #fff}
+}
+
+/* memories */
+.memories{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+.memories img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 0 25px rgba(255,255,255,.5);
+  animation:fadeZoom 3s ease;
+}
+
+video{
+  width:90%;
+  border-radius:24px;
+  margin-top:18px;
+  box-shadow:0 0 30px rgba(255,255,255,.6);
+}
+
+/* choices */
+.choices button{margin:14px}
+
+/* teddy */
+.teddy{font-size:90px;margin-bottom:20px}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>Hey You… ❤️</h1>
+  <p>
+I made this for one reason only…
+Because my heart has something
+it wants you to feel.
+  </p>
+  <button class="btn" onclick="next()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>When You Appeared</h1>
+  <p>
+You didn’t change my life loudly.
+You changed it softly.
+
+And somehow…
+everything felt warmer.
+  </p>
+  <button class="btn" onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 3 MEMORIES -->
+<div class="page">
+  <h1>Our Memories 📸</h1>
+  <p>
+These moments…
+they live in my heart every day.
+  </p>
+
+  <div class="memories">
+    <img src="p1.jpeg">
+    <img src="p2.jpeg">
+    <img src="p3.jpeg">
+    <img src="p4.jpeg">
+    <img src="p5.jpeg">
+  </div>
+
+  <button class="btn" onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 4 VIDEO -->
+<div class="page">
+  <h1>Us 🎥</h1>
+  <p>
+This isn’t just a video.
+It’s a feeling I never want to forget.
+  </p>
+
+  <video controls>
+    <source src="v1.mp4" type="video/mp4">
+  </video>
+
+  <button class="btn" onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <h1>What I Feel</h1>
+  <p>
+No pressure.
+No expectations.
+
+Just honesty.
+
+I feel something real…
+and I don’t want to lose it.
+  </p>
+  <button class="btn" onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <h1>So Tell Me… ❤️</h1>
+  <p>
+Not marriage.
+Not promises.
+
+Just this…
+
+Can I love you?
+  </p>
+
+  <div class="choices">
+    <button class="btn" onclick="yes()">YES ❤️</button>
+    <button class="btn" onclick="no()">NO 🙈</button>
+  </div>
+</div>
+
+<script>
+const pages=document.querySelectorAll(".page");
+const music=document.getElementById("music");
+let index=0;
+
+function next(){
+  pages[index].classList.remove("active");
+  index++;
+  pages[index].classList.add("active");
+  music.play();
+}
+
+/* YES */
+function yes(){
+  document.body.innerHTML=`
+    <div class="page active glow">
+      <h1>I Love You 😭❤️</h1>
+      <p>
+That’s all I needed.
+No labels.
+No fear.
+
+Just love…
+pure and real 🤍
+      </p>
+      💖✨🌸💞💫
+    </div>
+  `;
+  fall("❤️","💖","✨","🌸");
+}
+
+/* NO */
+function no(){
+  document.body.innerHTML=`
+    <div class="page active">
+      <div class="teddy">🧸🌸</div>
+      <h1>It’s Okay… 🥺</h1>
+      <p>
+I respect your feelings.
+Truly.
+
+But please…
+listen to my heart once more.
+      </p>
+      <button class="btn" onclick="urge()">Listen 🤍</button>
+    </div>
+  `;
+  fall("🤍","🌸","🐻");
+}
+
+/* URGE */
+function urge(){
+  document.body.innerHTML=`
+    <div class="page active glow">
+      <h1>Just Love… ❤️</h1>
+      <p>
+I’m not asking for forever.
+I’m asking for a chance.
+
+To love you gently.
+To make you smile.
+To be there.
+
+Please say yes to love 🤍
+      </p>
+      <button class="btn" onclick="yes()">Say Yes ❤️</button>
+    </div>
+  `;
+}
+
+/* falling effect */
+function fall(...emojis){
+  setInterval(()=>{
+    const e=document.createElement("div");
+    e.className="fall";
+    e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),10000);
+  },300);
+}
+</script>
+
+</body>
+</html>
